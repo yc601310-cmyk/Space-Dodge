@@ -1,0 +1,447 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: #050510;
+}
+
+
+/* =========================
+   START MENU
+========================= */
+
+#startScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  color: white;
+
+  background:
+    radial-gradient(circle at 50% 20%, #303080, #080814 65%);
+}
+
+
+/* Title animation */
+
+#startScreen h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+
+  animation: titleGlow 1.5s infinite alternate;
+}
+
+
+@keyframes titleGlow {
+  from {
+    transform: scale(1);
+    text-shadow: 0 0 5px white;
+  }
+
+  to {
+    transform: scale(1.08);
+    text-shadow: 0 0 25px cyan;
+  }
+}
+
+
+/* Menu buttons */
+
+button {
+  border: none;
+  border-radius: 12px;
+
+  padding: 12px 18px;
+  margin: 5px;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  background: white;
+  color: #111;
+
+  transition: transform 0.15s;
+}
+
+
+button:active {
+  transform: scale(0.9);
+}
+
+
+#playBtn {
+  margin-top: 18px;
+
+  padding: 15px 50px;
+
+  font-size: 22px;
+
+  background: #39ff88;
+
+  box-shadow:
+    0 0 10px rgba(57,255,136,0.5);
+
+  animation: playPulse 1.2s infinite;
+}
+
+
+@keyframes playPulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+#unlockBtn {
+  background: #ffd43b;
+}
+
+
+/* =========================
+   GAME AREA
+========================= */
+
+#game {
+  position: relative;
+
+  width: 100vw;
+  height: 100vh;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 50% 10%, #25255c, #070712 75%);
+}
+
+
+/* Stars */
+
+#game::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    radial-gradient(white 1px, transparent 1px);
+
+  background-size: 55px 55px;
+
+  opacity: 0.35;
+
+  animation: starsMove 8s linear infinite;
+}
+
+
+@keyframes starsMove {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 0 300px;
+  }
+}
+
+
+/* =========================
+   PLAYER
+========================= */
+
+#player {
+  position: absolute;
+
+  width: 65px;
+  height: 65px;
+
+  bottom: 35px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 48px;
+
+  z-index: 20;
+
+  user-select: none;
+
+  filter:
+    drop-shadow(0 0 8px cyan);
+
+  animation: shipFloat 1.2s ease-in-out infinite;
+}
+
+
+@keyframes shipFloat {
+  0% {
+    transform:
+      translateX(-50%)
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateX(-50%)
+      translateY(-5px);
+  }
+
+  100% {
+    transform:
+      translateX(-50%)
+      translateY(0);
+  }
+}
+
+
+/* Shield */
+
+#player.shield {
+  border: 3px solid cyan;
+
+  border-radius: 50%;
+
+  filter:
+    drop-shadow(0 0 15px cyan);
+}
+
+
+/* =========================
+   GAME INFORMATION
+========================= */
+
+#score,
+#coins,
+#lives,
+#highScore,
+#level,
+#shieldStatus {
+
+  position: absolute;
+
+  z-index: 30;
+
+  color: white;
+
+  font-weight: bold;
+
+  text-shadow:
+    0 2px 5px black;
+}
+
+
+#score {
+  top: 15px;
+  left: 15px;
+}
+
+
+#coins {
+  top: 45px;
+  left: 15px;
+}
+
+
+#lives {
+  top: 75px;
+  left: 15px;
+}
+
+
+#highScore {
+  top: 15px;
+  right: 15px;
+}
+
+
+#level {
+  top: 45px;
+  right: 15px;
+}
+
+
+#shieldStatus {
+  top: 75px;
+  right: 15px;
+
+  display: none;
+
+  color: cyan;
+
+  font-size: 22px;
+}
+
+
+#shieldStatus.active {
+  display: block;
+
+  animation: shieldPulse 0.7s infinite alternate;
+}
+
+
+@keyframes shieldPulse {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.2);
+  }
+}
+
+
+/* =========================
+   PAUSE
+========================= */
+
+#pauseBtn {
+
+  position: absolute;
+
+  bottom: 15px;
+  right: 15px;
+
+  z-index: 50;
+
+  width: 50px;
+  height: 50px;
+
+  padding: 0;
+
+  font-size: 22px;
+}
+
+
+/* =========================
+   ENEMIES
+========================= */
+
+.enemy {
+  filter:
+    drop-shadow(0 0 7px red);
+}
+
+
+/* =========================
+   GAME OVER
+========================= */
+
+#gameOver {
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 100;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  background:
+    rgba(0,0,0,0.82);
+
+  color: white;
+
+  font-size: 32px;
+
+  font-weight: bold;
+}
+
+
+#gameOver small {
+
+  margin: 12px;
+
+  font-size: 18px;
+}
+
+
+/* =========================
+   EFFECTS
+========================= */
+
+.explosion {
+
+  position: absolute;
+
+  z-index: 40;
+
+  font-size: 45px;
+
+  animation:
+    boom 0.5s ease-out;
+}
+
+
+@keyframes boom {
+
+  from {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+
+.coinPop {
+
+  position: absolute;
+
+  z-index: 40;
+
+  color: gold;
+
+  font-size: 18px;
+
+  font-weight: bold;
+
+  animation:
+    coinUp 0.7s ease-out;
+}
+
+
+@keyframes coinUp {
+
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+}

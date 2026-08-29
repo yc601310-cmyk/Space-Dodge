@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Space Dodge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- MENU -->
+<div id="startScreen">
+
+  <h1>🚀 SPACE DODGE</h1>
+
+  <div id="menuCoins">💰 Coins: 0</div>
+
+  <div id="shipNames">🚀 Basic Ship</div>
+
+  <div class="shipButtons">
+    <button onclick="selectShip(0)">🚀 Basic</button>
+    <button onclick="selectShip(1)">🛸 UFO</button>
+    <button onclick="selectShip(2)">🛰️ Galaxy</button>
+  </div>
+
+  <button id="unlockBtn" onclick="buyShip()">
+    Select Ship
+  </button>
+
+  <div id="missionBox">
+    🎯 Mission loading...
+  </div>
+
+  <div id="achievementBox">
+    🏅 Achievements: 0/4
+  </div>
+
+  <button id="playBtn" onclick="startGame()">
+    ▶️ PLAY
+  </button>
+
+</div>
+
+
+<!-- GAME -->
+<div id="game">
+
+  <div id="score">Score: 0</div>
+
+  <div id="coins">💰 Coins: 0</div>
+
+  <div id="lives">❤️❤️❤️</div>
+
+  <div id="highScore">🏆 Best: 0</div>
+
+  <div id="level">🆙 Level 1</div>
+
+  <div id="shieldStatus">🛡️</div>
+
+  <button id="pauseBtn" onclick="togglePause()">
+    ⏸️
+  </button>
+
+  <div id="player">🚀</div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
